@@ -320,7 +320,18 @@ static void parse_sensor_data(const uint8_t *reg_data, struct bme280_uncomp_data
  */
 static int8_t reload_device_settings(const struct bme280_settings *settings, struct bme280_dev *dev);
 
-#ifdef BME280_DOUBLE_ENABLE
+#ifdef BME280_LIBQ_ENABLE
+
+/* The compensation in bme280_compensate.cpp */
+int32_t bme280_libq_temperature(const struct bme280_uncomp_data *uncomp_data, struct bme280_calib_data *calib_data);
+uint32_t bme280_libq_pressure(const struct bme280_uncomp_data *uncomp_data, const struct bme280_calib_data *calib_data);
+uint32_t bme280_libq_humidity(const struct bme280_uncomp_data *uncomp_data, const struct bme280_calib_data *calib_data);
+
+#define compensate_temperature bme280_libq_temperature
+#define compensate_pressure bme280_libq_pressure
+#define compensate_humidity bme280_libq_humidity
+
+#elif defined(BME280_DOUBLE_ENABLE)
 
 /*!
  * @brief This internal API is used to compensate the raw pressure data and
@@ -1119,7 +1130,11 @@ static int8_t reload_device_settings(const struct bme280_settings *settings, str
     return rslt;
 }
 
-#ifdef BME280_DOUBLE_ENABLE
+#ifdef BME280_LIBQ_ENABLE
+
+/* bme280_compensate.cpp */
+
+#elif defined(BME280_DOUBLE_ENABLE)
 
 /*!
  * @brief This internal API is used to compensate the raw temperature data and
