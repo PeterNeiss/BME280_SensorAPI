@@ -2,7 +2,7 @@
 """Compares the variants of the compensation (simulate.c, on stdin) with the data sheet's formulas in exact fractions.
 
 Fails unless the libq variant gives the nearest value: always for the temperature and the humidity, and for the
-pressure, whose intermediate results are rounded too, in all but 0.5 % of the readings and within 0.0051 Pa.
+pressure, whose intermediate results are rounded too, in all but 0.5 % of the readings and within 0.0052 Pa.
 """
 import sys
 from fractions import Fraction as F
@@ -51,5 +51,5 @@ print(count, "readings: largest error, and how many are not the nearest value")
 for v in VARIANTS:
     print(f"{v:7}", "  ".join(f"{q} {float(worst[v, q]):10.4g} {100 * missed[v, q] / count:6.2f} %" for q in "TPH"))
 ok = missed["LIBQ", "T"] == missed["LIBQ", "H"] == 0
-ok = ok and missed["LIBQ", "P"] <= count * 0.005 and worst["LIBQ", "P"] <= F(51, 10000)
+ok = ok and missed["LIBQ", "P"] <= count * 0.005 and worst["LIBQ", "P"] <= F(52, 10000)
 sys.exit(not ok or count == 0)

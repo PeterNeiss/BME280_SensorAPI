@@ -65,11 +65,11 @@ struct pressure_coefficients
     s16 p2, p3, p4, p5, p6, p7, p8, p9;
 };
 
-/* The intermediate results are rounded once each, onto steps far below 0.01 Pa. */
+/* The intermediate results are rounded once each, onto steps far below 0.01 Pa that keep every number in 64 bits. */
 constexpr pressure compensate_pressure(adc20 adc, t_fine fine, const pressure_coefficients &c)
 {
-    using counts = id<"[-0x1p28..0x1p28] 0x1p-12 clamp|round_half_away">;
-    using divisor = id<"[-0x1p24..0x1p24] 0x1p-20 clamp|round_half_away">;
+    using counts = id<"[-0x1p21..0x1p21] 0x1p-10 clamp|round_half_away">;
+    using divisor = id<"[-0x1p18..0x1p18] 0x1p-14 clamp|round_half_away">;
     using linear = id<"[0..262144] 0x1p-14 clamp|round_half_away">;
     using linear_square = id<"[0..0x1p36] 0x1p-4 round_half_away">;
 

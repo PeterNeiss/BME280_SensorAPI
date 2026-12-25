@@ -28,7 +28,7 @@ give the nearest value of its interface.
 
 | Variant | Temperature | Pressure | Humidity |
 |---|---|---|---|
-| libq | 0.005 °C, 0 % | 0.005 Pa, 0.14 % | 0.0005 %, 0 % |
+| libq | 0.005 °C, 0 % | 0.005 Pa, 0.4 % | 0.0005 %, 0 % |
 | 64-bit integers | 0.015 °C, 40 % | 0.47 Pa, 70 % | 0.008 %, 56 % |
 | 32-bit integers | 0.015 °C, 40 % | 6.5 Pa ¹, 70 % | 0.008 %, 56 % |
 | `double` | 6·10⁻¹⁵ °C | 4·10⁻¹¹ Pa | 2·10⁻¹⁴ % |
@@ -39,8 +39,9 @@ give the nearest value of its interface.
 The sensor itself is accurate to about 1 °C and 1 hPa, so the rounding of the
 integer variants does not matter in practice; the overflow would.
 
-**Speed.** On x86-64 with GCC 16, a temperature takes 4 ns (64-bit integers:
-3 ns), with the pressure 19 ns (9 ns), with the humidity 13 ns (7 ns).
+**Speed.** On x86-64 with GCC 16, a temperature takes 3.4 ns (64-bit integers:
+3.1 ns), with the pressure 10.3 ns (9.4 ns), with the humidity 9.4 ns (7.0 ns).
+The rest pays for the roundings: C code that rounds as this one takes as long.
 
 ## Run
 
