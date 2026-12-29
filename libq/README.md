@@ -39,13 +39,13 @@ give the nearest value of its interface.
 The sensor itself is accurate to about 1 °C and 1 hPa, so the rounding of the
 integer variants does not matter in practice; the overflow would.
 
-**Speed.** On x86-64 with GCC 16, a temperature takes 3.6 ns (64-bit integers:
-3.1 ns), with the pressure 10.4 ns (9.4 ns), with the humidity 9.4 ns (7.1 ns).
+**Speed.** On x86-64 with GCC 16, a temperature takes 3.4 ns (64-bit integers:
+3.1 ns), with the pressure 11.1 ns (9.4 ns), with the humidity 10.2 ns (7.1 ns).
 The rest pays for the roundings: C code that rounds as this one takes as long.
 
 ## Run
 
-It needs libq 0.18.0, which [`CMakeLists.txt`](CMakeLists.txt) fetches.
+It needs libq 0.19.0, which [`CMakeLists.txt`](CMakeLists.txt) fetches.
 
 ```bash
 cmake -B build -S libq -DCMAKE_C_COMPILER=gcc-16 -DCMAKE_CXX_COMPILER=g++-16 \
